@@ -1,3 +1,9 @@
+## 0.1.4 - 2026-11-28
+
+- Docs only: the `WiroModel.dynamicPrice` example uses `per-run`, the
+  price-method id the Wiro API serves since 2026-11-27. The SDK is the same
+  as in 0.1.3.
+
 ## 0.1.3 - 2026-11-12
 
 - README only: the More from Wiro AI table lists the current Wiro AI
