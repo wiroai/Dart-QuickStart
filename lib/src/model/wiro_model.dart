@@ -134,7 +134,7 @@ final class WiroModel {
   final String? approximateCost;
 
   /// JSON text of the model's pricing tiers, such as
-  /// `[{"inputs":{},"price":0.09,"priceMethod":"cpr"}]`.
+  /// `[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]`.
   ///
   /// Read from the `dynamicprice` field of both `Tool/List` and
   /// `Tool/Detail` responses.

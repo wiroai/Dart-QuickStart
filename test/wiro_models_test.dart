@@ -88,7 +88,7 @@ void main() {
     });
 
     test('keeps the dynamicprice JSON string from Tool/List', () {
-      const tiers = '[{"inputs":{},"price":0.09,"priceMethod":"cpr"}]';
+      const tiers = '[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]';
 
       final model = WiroModel.fromJson(const {'dynamicprice': tiers});
 
@@ -97,13 +97,20 @@ void main() {
 
     test('encodes the dynamicprice array from Tool/Detail as JSON text', () {
       const tiers = [
-        {'inputs': <String, Object?>{}, 'price': 0.039, 'priceMethod': 'cpo'},
+        {
+          'inputs': <String, Object?>{},
+          'price': 0.039,
+          'priceMethod': 'per-output-file',
+        },
       ];
 
       final schema = WiroModelSchema.fromJson(const {'dynamicprice': tiers});
       final dynamicPrice = schema.model.dynamicPrice;
 
-      expect(dynamicPrice, '[{"inputs":{},"price":0.039,"priceMethod":"cpo"}]');
+      expect(
+        dynamicPrice,
+        '[{"inputs":{},"price":0.039,"priceMethod":"per-output-file"}]',
+      );
       expect(jsonDecode(dynamicPrice!), tiers);
     });
 
