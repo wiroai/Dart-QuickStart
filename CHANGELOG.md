@@ -1,5 +1,9 @@
 ## Unreleased
 
+- The upscale samples in the README, `example/bin/upscale_image.dart` and
+  the `wiro-flutter` skill run `kandinskylab/kandinsky-imagesr-2-0` with the
+  same `inputImage` list. `wiroai/flux-upscaler` retires on wiro.ai on
+  2026-12-14 at 07:00 SF time, and a run on it fails after that.
 - Breaking: `Wiro.gptImage2` and `WiroGptImage2Request` are replaced by
   `Wiro.gptImage26Sunburst` and `WiroGptImage26SunburstRequest`, which run
   `openai/gpt-image-2-6-sunburst`. OpenAI retires `gpt-image-2` on
