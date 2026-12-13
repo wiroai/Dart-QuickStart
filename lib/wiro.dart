@@ -28,7 +28,7 @@ export 'src/model/wiro_task.dart';
 export 'src/model/wiro_task_update.dart';
 export 'src/request/wiro_dynamic_request.dart';
 export 'src/request/wiro_flux_2_pro_request.dart';
-export 'src/request/wiro_gpt_image_2_request.dart';
+export 'src/request/wiro_gpt_image_2_6_sunburst_request.dart';
 export 'src/request/wiro_grok_imagine_image_request.dart';
 export 'src/request/wiro_grok_imagine_video_request.dart';
 export 'src/request/wiro_hailuo_2_3_fast_request.dart';
