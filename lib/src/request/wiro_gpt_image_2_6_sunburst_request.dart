@@ -3,11 +3,11 @@ import 'package:wiro/src/model/wiro_identifier.dart';
 import 'package:wiro/src/model/wiro_json.dart';
 import 'package:wiro/src/model/wiro_model_request.dart';
 
-/// Output resolution tier accepted by [WiroGptImage2Request].
+/// Output resolution tier accepted by [WiroGptImage26SunburstRequest].
 ///
-/// Wire values were taken from the `openai/gpt-image-2` schema on
-/// 2026-07-24.
-enum WiroGptImage2Resolution {
+/// Wire values were taken from the `openai/gpt-image-2-6-sunburst` schema
+/// on 2026-12-13.
+enum WiroGptImage26SunburstResolution {
   /// 1K output.
   r1k('1k'),
 
@@ -18,14 +18,14 @@ enum WiroGptImage2Resolution {
   r4k('4k');
 
   /// Creates a resolution with its Wiro wire value.
-  const WiroGptImage2Resolution(this.apiValue);
+  const WiroGptImage26SunburstResolution(this.apiValue);
 
   /// Value sent to the Wiro API.
   final String apiValue;
 }
 
-/// Aspect ratio accepted by [WiroGptImage2Request].
-enum WiroGptImage2Ratio {
+/// Aspect ratio accepted by [WiroGptImage26SunburstRequest].
+enum WiroGptImage26SunburstRatio {
   /// Square 1:1.
   square('1:1'),
 
@@ -48,14 +48,14 @@ enum WiroGptImage2Ratio {
   portrait9x16('9:16');
 
   /// Creates an aspect ratio with its Wiro wire value.
-  const WiroGptImage2Ratio(this.apiValue);
+  const WiroGptImage26SunburstRatio(this.apiValue);
 
   /// Value sent to the Wiro API.
   final String apiValue;
 }
 
-/// Output image quality accepted by [WiroGptImage2Request].
-enum WiroGptImage2Quality {
+/// Output image quality accepted by [WiroGptImage26SunburstRequest].
+enum WiroGptImage26SunburstQuality {
   /// Low quality; cheapest tier.
   low('low'),
 
@@ -63,50 +63,81 @@ enum WiroGptImage2Quality {
   medium('medium'),
 
   /// High quality.
-  high('high');
+  high('high'),
+
+  /// Extra high quality.
+  xhigh('xhigh'),
+
+  /// Maximum quality; most expensive tier.
+  max('max');
 
   /// Creates a quality with its Wiro wire value.
-  const WiroGptImage2Quality(this.apiValue);
+  const WiroGptImage26SunburstQuality(this.apiValue);
 
   /// Value sent to the Wiro API.
   final String apiValue;
 }
 
-/// Background setting accepted by [WiroGptImage2Request].
-enum WiroGptImage2Background {
+/// Background setting accepted by [WiroGptImage26SunburstRequest].
+enum WiroGptImage26SunburstBackground {
   /// Provider-selected background.
   auto('auto'),
+
+  /// Transparent background. Needs PNG or WebP output; JPEG output
+  /// switches to PNG.
+  transparent('transparent'),
 
   /// Opaque background.
   opaque('opaque');
 
   /// Creates a background setting with its Wiro wire value.
-  const WiroGptImage2Background(this.apiValue);
+  const WiroGptImage26SunburstBackground(this.apiValue);
 
   /// Value sent to the Wiro API.
   final String apiValue;
 }
 
-/// Output format accepted by [WiroGptImage2Request].
-enum WiroGptImage2OutputFormat {
-  /// PNG output. This is the model default.
+/// Output format accepted by [WiroGptImage26SunburstRequest].
+enum WiroGptImage26SunburstOutputFormat {
+  /// PNG output.
   png('png'),
 
-  /// JPEG output.
+  /// JPEG output. This is the model default.
   jpeg('jpeg'),
 
   /// WebP output.
   webp('webp');
 
   /// Creates an output format with its Wiro wire value.
-  const WiroGptImage2OutputFormat(this.apiValue);
+  const WiroGptImage26SunburstOutputFormat(this.apiValue);
 
   /// Value sent to the Wiro API.
   final String apiValue;
 }
 
-/// Content moderation level accepted by [WiroGptImage2Request].
-enum WiroGptImage2Moderation {
+/// Planning depth accepted by [WiroGptImage26SunburstRequest].
+///
+/// Lower values suit focused edits; higher values help dense text and
+/// complex layouts. The setting does not change the price.
+enum WiroGptImage26SunburstComplexity {
+  /// Light planning for focused edits.
+  low('low'),
+
+  /// Medium planning.
+  medium('medium'),
+
+  /// Deep planning. This is the model default.
+  high('high');
+
+  /// Creates a complexity level with its Wiro wire value.
+  const WiroGptImage26SunburstComplexity(this.apiValue);
+
+  /// Value sent to the Wiro API.
+  final String apiValue;
+}
+
+/// Content moderation level accepted by [WiroGptImage26SunburstRequest].
+enum WiroGptImage26SunburstModeration {
   /// Provider-selected moderation level.
   auto('auto'),
 
@@ -114,33 +145,33 @@ enum WiroGptImage2Moderation {
   low('low');
 
   /// Creates a moderation level with its Wiro wire value.
-  const WiroGptImage2Moderation(this.apiValue);
+  const WiroGptImage26SunburstModeration(this.apiValue);
 
   /// Value sent to the Wiro API.
   final String apiValue;
 }
 
-/// Typed request for the `openai/gpt-image-2` image model.
+/// Typed request for the `openai/gpt-image-2-6-sunburst` image model.
 ///
 /// Field constraints mirror the model schema published by Wiro on
-/// 2026-07-24.
-final class WiroGptImage2Request implements WiroModelRequest {
-  /// Creates a GPT Image 2 generation or edit request.
+/// 2026-12-13.
+final class WiroGptImage26SunburstRequest implements WiroModelRequest {
+  /// Creates a GPT Image 2.6 Sunburst generation or edit request.
   ///
   /// [prompt], [resolution], [ratio], [quality], and [samples] are
   /// required; the rest falls back to the model's server-side default
   /// when omitted.
   ///
   /// ```dart
-  /// const WiroGptImage2Request(
+  /// const WiroGptImage26SunburstRequest(
   ///   prompt: 'A studio product shot of a ceramic mug',
-  ///   resolution: WiroGptImage2Resolution.r1k,
-  ///   ratio: WiroGptImage2Ratio.square,
-  ///   quality: WiroGptImage2Quality.low,
+  ///   resolution: WiroGptImage26SunburstResolution.r1k,
+  ///   ratio: WiroGptImage26SunburstRatio.square,
+  ///   quality: WiroGptImage26SunburstQuality.low,
   ///   samples: 1,
   /// );
   /// ```
-  const WiroGptImage2Request({
+  const WiroGptImage26SunburstRequest({
     required this.prompt,
     required this.resolution,
     required this.ratio,
@@ -148,6 +179,8 @@ final class WiroGptImage2Request implements WiroModelRequest {
     required this.samples,
     this.inputImages,
     this.inputImageMasks,
+    this.inputImageMarkups,
+    this.complexity,
     this.background,
     this.outputFormat,
     this.outputCompression,
@@ -169,13 +202,13 @@ final class WiroGptImage2Request implements WiroModelRequest {
   final String prompt;
 
   /// Output resolution tier.
-  final WiroGptImage2Resolution resolution;
+  final WiroGptImage26SunburstResolution resolution;
 
   /// Aspect ratio of the output image.
-  final WiroGptImage2Ratio ratio;
+  final WiroGptImage26SunburstRatio ratio;
 
   /// Output image quality.
-  final WiroGptImage2Quality quality;
+  final WiroGptImage26SunburstQuality quality;
 
   /// Number of images to generate; 1 to 10.
   final int samples;
@@ -187,21 +220,29 @@ final class WiroGptImage2Request implements WiroModelRequest {
   /// [inputImages].
   final List<WiroFileInput>? inputImageMasks;
 
-  /// Optional background setting.
-  final WiroGptImage2Background? background;
+  /// Optional markup overlay URLs: a transparent image with marks (a
+  /// circle, an arrow) showing where the change should go; requires
+  /// [inputImages].
+  final List<WiroFileInput>? inputImageMarkups;
 
-  /// Optional output format. Defaults to PNG on the server.
-  final WiroGptImage2OutputFormat? outputFormat;
+  /// Optional planning depth. Defaults to high on the server.
+  final WiroGptImage26SunburstComplexity? complexity;
+
+  /// Optional background setting.
+  final WiroGptImage26SunburstBackground? background;
+
+  /// Optional output format. Defaults to JPEG on the server.
+  final WiroGptImage26SunburstOutputFormat? outputFormat;
 
   /// Optional compression level (0-100) for JPEG or WebP output.
   /// Defaults to 100 on the server.
   final int? outputCompression;
 
   /// Optional content moderation level.
-  final WiroGptImage2Moderation? moderation;
+  final WiroGptImage26SunburstModeration? moderation;
 
   @override
-  WiroModelId get model => WiroModelId('openai', 'gpt-image-2');
+  WiroModelId get model => WiroModelId('openai', 'gpt-image-2-6-sunburst');
 
   @override
   WiroJson toJson() {
@@ -215,6 +256,10 @@ final class WiroGptImage2Request implements WiroModelRequest {
       'inputImageMask': ?inputImageMasks
           ?.map((file) => file.wireValue)
           .toList(),
+      'inputImageMarkup': ?inputImageMarkups
+          ?.map((file) => file.wireValue)
+          .toList(),
+      'complexity': ?complexity?.apiValue,
       'background': ?background?.apiValue,
       'outputFormat': ?outputFormat?.apiValue,
       'outputCompression': ?outputCompression,

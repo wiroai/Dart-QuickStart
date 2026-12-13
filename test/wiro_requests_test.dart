@@ -162,13 +162,13 @@ void main() {
     });
   });
 
-  group('WiroGptImage2Request', () {
+  group('WiroGptImage26SunburstRequest', () {
     test('serializes every typed parameter', () {
-      final request = WiroGptImage2Request(
+      final request = WiroGptImage26SunburstRequest(
         prompt: 'A mug',
-        resolution: WiroGptImage2Resolution.r1k,
-        ratio: WiroGptImage2Ratio.square,
-        quality: WiroGptImage2Quality.low,
+        resolution: WiroGptImage26SunburstResolution.r1k,
+        ratio: WiroGptImage26SunburstRatio.square,
+        quality: WiroGptImage26SunburstQuality.xhigh,
         samples: 2,
         inputImages: [
           WiroFileInput.url(Uri.parse('https://example.com/in.png')),
@@ -176,22 +176,28 @@ void main() {
         inputImageMasks: [
           WiroFileInput.url(Uri.parse('https://example.com/mask.png')),
         ],
-        background: WiroGptImage2Background.opaque,
-        outputFormat: WiroGptImage2OutputFormat.webp,
+        inputImageMarkups: [
+          WiroFileInput.url(Uri.parse('https://example.com/markup.png')),
+        ],
+        complexity: WiroGptImage26SunburstComplexity.medium,
+        background: WiroGptImage26SunburstBackground.transparent,
+        outputFormat: WiroGptImage26SunburstOutputFormat.webp,
         outputCompression: 80,
-        moderation: WiroGptImage2Moderation.low,
+        moderation: WiroGptImage26SunburstModeration.low,
       );
 
-      expect(request.model.value, 'openai/gpt-image-2');
+      expect(request.model.value, 'openai/gpt-image-2-6-sunburst');
       expect(request.toJson(), {
         'prompt': 'A mug',
         'resolution': '1k',
         'ratio': '1:1',
-        'quality': 'low',
+        'quality': 'xhigh',
         'samples': 2,
         'inputImage': ['https://example.com/in.png'],
         'inputImageMask': ['https://example.com/mask.png'],
-        'background': 'opaque',
+        'inputImageMarkup': ['https://example.com/markup.png'],
+        'complexity': 'medium',
+        'background': 'transparent',
         'outputFormat': 'webp',
         'outputCompression': 80,
         'moderation': 'low',
@@ -199,11 +205,11 @@ void main() {
     });
 
     test('omits unset optional parameters and asserts bounds', () {
-      const request = WiroGptImage2Request(
+      const request = WiroGptImage26SunburstRequest(
         prompt: 'A mug',
-        resolution: WiroGptImage2Resolution.r4k,
-        ratio: WiroGptImage2Ratio.landscape16x9,
-        quality: WiroGptImage2Quality.high,
+        resolution: WiroGptImage26SunburstResolution.r4k,
+        ratio: WiroGptImage26SunburstRatio.landscape16x9,
+        quality: WiroGptImage26SunburstQuality.max,
         samples: 1,
       );
 
@@ -211,15 +217,15 @@ void main() {
         'prompt': 'A mug',
         'resolution': '4k',
         'ratio': '16:9',
-        'quality': 'high',
+        'quality': 'max',
         'samples': 1,
       });
       expect(
-        () => WiroGptImage2Request(
+        () => WiroGptImage26SunburstRequest(
           prompt: 'A mug',
-          resolution: WiroGptImage2Resolution.r1k,
-          ratio: WiroGptImage2Ratio.square,
-          quality: WiroGptImage2Quality.low,
+          resolution: WiroGptImage26SunburstResolution.r1k,
+          ratio: WiroGptImage26SunburstRatio.square,
+          quality: WiroGptImage26SunburstQuality.low,
           samples: 11,
         ),
         throwsA(isA<AssertionError>()),
@@ -497,11 +503,11 @@ void main() {
     test('every factory targets its model', () {
       final requests = <WiroModelRequest>[
         Wiro.flux2Pro(prompt: 'p'),
-        Wiro.gptImage2(
+        Wiro.gptImage26Sunburst(
           prompt: 'p',
-          resolution: WiroGptImage2Resolution.r1k,
-          ratio: WiroGptImage2Ratio.square,
-          quality: WiroGptImage2Quality.low,
+          resolution: WiroGptImage26SunburstResolution.r1k,
+          ratio: WiroGptImage26SunburstRatio.square,
+          quality: WiroGptImage26SunburstQuality.low,
           samples: 1,
         ),
         Wiro.nanoBananaPro(prompt: 'p'),
@@ -551,7 +557,7 @@ void main() {
 
       expect(requests.map((request) => request.model.value), [
         'black-forest-labs/flux-2-pro',
-        'openai/gpt-image-2',
+        'openai/gpt-image-2-6-sunburst',
         'google/nano-banana-pro',
         'bytedance/seedream-v4',
         'xai/grok-imagine-image',

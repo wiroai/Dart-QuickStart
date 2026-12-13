@@ -3,7 +3,7 @@ import 'package:wiro/src/model/wiro_identifier.dart';
 import 'package:wiro/src/model/wiro_json.dart';
 import 'package:wiro/src/request/wiro_dynamic_request.dart';
 import 'package:wiro/src/request/wiro_flux_2_pro_request.dart';
-import 'package:wiro/src/request/wiro_gpt_image_2_request.dart';
+import 'package:wiro/src/request/wiro_gpt_image_2_6_sunburst_request.dart';
 import 'package:wiro/src/request/wiro_grok_imagine_image_request.dart';
 import 'package:wiro/src/request/wiro_grok_imagine_video_request.dart';
 import 'package:wiro/src/request/wiro_hailuo_2_3_fast_request.dart';
@@ -87,35 +87,40 @@ abstract final class Wiro {
     );
   }
 
-  /// Generates or edits images with `openai/gpt-image-2`.
+  /// Generates or edits images with `openai/gpt-image-2-6-sunburst`.
   ///
   /// - [prompt]: description of the image or edit; at most 32,000
   ///   characters.
   /// - [resolution]: 1K, 2K, or 4K output tier.
   /// - [ratio]: output aspect ratio.
-  /// - [quality]: low, medium, or high.
+  /// - [quality]: low, medium, high, extra high, or max.
   /// - [samples]: number of images to generate (1-10).
   /// - [inputImages]: images to edit, up to 16.
   /// - [inputImageMasks]: masks defining edit areas; requires input
   ///   images.
-  /// - [background]: auto or opaque.
-  /// - [outputFormat]: PNG (default), JPEG, or WebP.
+  /// - [inputImageMarkups]: transparent overlays with marks showing where
+  ///   the change should go; requires input images.
+  /// - [complexity]: planning depth, low, medium, or high (default).
+  /// - [background]: auto, transparent, or opaque.
+  /// - [outputFormat]: JPEG (default), PNG, or WebP.
   /// - [outputCompression]: 0-100 for JPEG/WebP; defaults to 100.
   /// - [moderation]: auto or low.
-  static WiroGptImage2Request gptImage2({
+  static WiroGptImage26SunburstRequest gptImage26Sunburst({
     required String prompt,
-    required WiroGptImage2Resolution resolution,
-    required WiroGptImage2Ratio ratio,
-    required WiroGptImage2Quality quality,
+    required WiroGptImage26SunburstResolution resolution,
+    required WiroGptImage26SunburstRatio ratio,
+    required WiroGptImage26SunburstQuality quality,
     required int samples,
     List<WiroFileInput>? inputImages,
     List<WiroFileInput>? inputImageMasks,
-    WiroGptImage2Background? background,
-    WiroGptImage2OutputFormat? outputFormat,
+    List<WiroFileInput>? inputImageMarkups,
+    WiroGptImage26SunburstComplexity? complexity,
+    WiroGptImage26SunburstBackground? background,
+    WiroGptImage26SunburstOutputFormat? outputFormat,
     int? outputCompression,
-    WiroGptImage2Moderation? moderation,
+    WiroGptImage26SunburstModeration? moderation,
   }) {
-    return WiroGptImage2Request(
+    return WiroGptImage26SunburstRequest(
       prompt: prompt,
       resolution: resolution,
       ratio: ratio,
@@ -123,6 +128,8 @@ abstract final class Wiro {
       samples: samples,
       inputImages: inputImages,
       inputImageMasks: inputImageMasks,
+      inputImageMarkups: inputImageMarkups,
+      complexity: complexity,
       background: background,
       outputFormat: outputFormat,
       outputCompression: outputCompression,

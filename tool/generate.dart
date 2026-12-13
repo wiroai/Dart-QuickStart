@@ -3,10 +3,10 @@
 ///
 /// ```bash
 /// # Fetch the live schema and generate into lib/src/request/:
-/// dart run tool/generate.dart openai/gpt-image-2 --api-key YOUR_KEY
+/// dart run tool/generate.dart openai/gpt-image-2-6-sunburst --api-key YOUR_KEY
 ///
 /// # Or use the WIRO_API_KEY environment variable:
-/// WIRO_API_KEY=YOUR_KEY dart run tool/generate.dart openai/gpt-image-2
+/// WIRO_API_KEY=YOUR_KEY dart run tool/generate.dart openai/gpt-image-2-6-sunburst
 ///
 /// # Or generate offline from a saved model-detail JSON payload:
 /// dart run tool/generate.dart --from-json schema.json
