@@ -33,7 +33,7 @@ Future<void> main(List<String> args) async {
 
     final result = await client.subscribeRequest(
       Wiro.model(
-        'wiroai/flux-upscaler',
+        'kandinskylab/kandinsky-imagesr-2-0',
         parameters: {
           'inputImage': [inputImage],
         },

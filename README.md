@@ -247,7 +247,7 @@ automatically and swaps in the URL before the model runs:
 ```dart
 final result = await client.subscribeRequest(
   Wiro.model(
-    'wiroai/flux-upscaler',
+    'kandinskylab/kandinsky-imagesr-2-0',
     parameters: {
       'inputImage': [
         WiroFileInput.bytes(
