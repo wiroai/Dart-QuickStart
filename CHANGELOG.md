@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.0 - 2026-12-13
 
 - The upscale samples in the README, `example/bin/upscale_image.dart` and
   the `wiro-flutter` skill run `kandinskylab/kandinsky-imagesr-2-0` with the
