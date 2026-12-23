@@ -64,6 +64,7 @@ final class WiroModel {
     this.approximateCost,
     this.dynamicPrice,
     this.cps,
+    this.discount,
     this.taskStats,
   });
 
@@ -90,6 +91,7 @@ final class WiroModel {
       approximateCost: JsonReader.string(json['approximatelycost']),
       dynamicPrice: JsonReader.jsonText(json['dynamicprice']),
       cps: JsonReader.string(json['cps']),
+      discount: JsonReader.decimal(json['discount']),
       taskStats: json['taskstat'] == null
           ? null
           : WiroModelTaskStats.fromJson(JsonReader.map(json['taskstat'])),
@@ -130,18 +132,30 @@ final class WiroModel {
   /// Approximate processing time reported by Wiro.
   final String? computingTime;
 
-  /// Approximate cost reported by Wiro.
+  /// Approximate cost of a run in US dollars.
+  ///
+  /// This is a list price: [discount] comes off it. It is `0` for a model
+  /// that has price rows, so read [dynamicPrice] there.
   final String? approximateCost;
 
   /// JSON text of the model's pricing tiers, such as
   /// `[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]`.
   ///
   /// Read from the `dynamicprice` field of both `Tool/List` and
-  /// `Tool/Detail` responses.
+  /// `Tool/Detail` responses. The prices are list prices: [discount] comes
+  /// off them.
   final String? dynamicPrice;
 
-  /// Cost-per-second descriptor.
+  /// List price per second of run time. [discount] comes off it.
   final String? cps;
+
+  /// Discount in percent that comes off every price of this model, or `null`
+  /// when there is none.
+  ///
+  /// `60` means a run costs 40 percent of its list price, and `100` means it
+  /// is free. It is the public promotion, or the discount of the account whose
+  /// credentials made the request when that one is higher.
+  final double? discount;
 
   /// Aggregate execution statistics.
   final WiroModelTaskStats? taskStats;
@@ -328,6 +342,7 @@ sealed class WiroModelParameter {
         .where((item) => item.isNotEmpty)
         .map(WiroModelParameterOption.fromJson)
         .toList(growable: false);
+    final defaultValue = json['defaultvalue'] ?? json['default'];
     final fields = (
       id: JsonReader.string(json['id']) ?? '',
       label: JsonReader.string(json['label']) ?? '',
@@ -346,7 +361,7 @@ sealed class WiroModelParameter {
         isRequired: fields.isRequired,
         raw: fields.raw,
         description: fields.description,
-        defaultValue: JsonReader.string(json['default']),
+        defaultValue: JsonReader.string(defaultValue),
         placeholder: fields.placeholder,
         note: fields.note,
       ),
@@ -360,12 +375,12 @@ sealed class WiroModelParameter {
         isRequired: fields.isRequired,
         raw: fields.raw,
         description: fields.description,
-        defaultValue: JsonReader.decimal(json['default']),
+        defaultValue: JsonReader.decimal(defaultValue),
         placeholder: fields.placeholder,
         note: fields.note,
-        minimum: JsonReader.decimal(json['min']),
-        maximum: JsonReader.decimal(json['max']),
-        step: JsonReader.decimal(json['step']),
+        minimum: JsonReader.decimal(json['minvalue'] ?? json['min']),
+        maximum: JsonReader.decimal(json['maxvalue'] ?? json['max']),
+        step: JsonReader.decimal(json['incrementby'] ?? json['step']),
       ),
       'text' || 'textarea' => WiroTextParameter(
         id: fields.id,
@@ -373,7 +388,7 @@ sealed class WiroModelParameter {
         isRequired: fields.isRequired,
         raw: fields.raw,
         description: fields.description,
-        defaultValue: JsonReader.string(json['default']),
+        defaultValue: JsonReader.string(defaultValue),
         placeholder: fields.placeholder,
         note: fields.note,
       ),
@@ -395,7 +410,7 @@ sealed class WiroModelParameter {
         isRequired: fields.isRequired,
         raw: fields.raw,
         description: fields.description,
-        defaultValue: json['default'],
+        defaultValue: defaultValue,
         placeholder: fields.placeholder,
         note: fields.note,
       ),
@@ -538,7 +553,7 @@ final class WiroModelParameterOption {
   /// Creates an option from a Wiro API payload.
   factory WiroModelParameterOption.fromJson(WiroJson json) {
     return WiroModelParameterOption(
-      label: JsonReader.string(json['label']) ?? '',
+      label: JsonReader.string(json['text'] ?? json['label']) ?? '',
       value: JsonReader.string(json['value']) ?? '',
     );
   }

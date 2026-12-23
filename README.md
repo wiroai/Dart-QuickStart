@@ -195,6 +195,13 @@ default. Both modes emit sealed `WiroTaskUpdate` variants. Failures expose a
 typed `reason`, and `result.task.elapsed` reports fractional task duration as
 a `Duration`.
 
+`task.chargedCost` is what the run cost you in US dollars, and `task.totalCost`
+is the list price before any discount. The charge is booked a second or two
+after the run ends, so `chargedCost` is often `null` on the task you get back.
+Show the outputs first, then read the task again with
+`client.getTask(taskToken)`. A free, failed or cancelled run has a
+`chargedCost` of `0`.
+
 Use the lower-level API when submission and tracking must be managed separately:
 
 ```dart
@@ -234,8 +241,15 @@ schema.validate({
 ```
 
 Select, number, and text parameter variants expose typed `defaultValue`
-fields. Unknown variants preserve dynamic defaults, while file parameter
-defaults remain available through `parameter.raw['default']`.
+fields. Number variants also expose `minimum`, `maximum`, and `step`, and
+`validate` reports a number outside the first two. Unknown variants preserve
+dynamic defaults, while file parameter defaults remain available through
+`parameter.raw['defaultvalue']`.
+
+`schema.model` and the models from `searchModels` carry the prices. The price
+rows are in `dynamicPrice`; `approximateCost` is `0` for a model that has them.
+Both are list prices, and `discount` is the percent that comes off (`100` means
+the run is free).
 
 ## File inputs and uploads
 
