@@ -114,6 +114,13 @@ void main() {
       expect(jsonDecode(dynamicPrice!), tiers);
     });
 
+    test('reads the discount in percent', () {
+      expect(WiroModel.fromJson(const {'discount': 60}).discount, 60);
+      expect(WiroModel.fromJson(const {'discount': '100'}).discount, 100);
+      expect(WiroModel.fromJson(const {'discount': null}).discount, isNull);
+      expect(WiroModel.fromJson(const {}).discount, isNull);
+    });
+
     test('returns no model identifier when slug fields are absent', () {
       final model = WiroModel.fromJson(const {'id': '1'});
 
@@ -178,6 +185,95 @@ void main() {
       expect(number.minimum, 1);
       expect(number.maximum, 10);
       expect(number.step, 0.5);
+    });
+
+    test('reads defaults, limits, steps, and option labels from the API', () {
+      final parameters = [
+        WiroModelParameter.fromJson(const {
+          'id': 'resolution',
+          'type': 'select',
+          'defaultvalue': '480P',
+          'minvalue': '',
+          'maxvalue': '',
+          'incrementby': '',
+          'options': [
+            {'value': '480P', 'text': '480P (SD)'},
+          ],
+        }),
+        WiroModelParameter.fromJson(const {
+          'id': 'guidance',
+          'type': 'float',
+          'defaultvalue': '1.0',
+          'minvalue': '0',
+          'maxvalue': '5',
+          'incrementby': '0.1',
+        }),
+        WiroModelParameter.fromJson(const {
+          'id': 'seed',
+          'type': 'number',
+          'defaultvalue': '',
+          'minvalue': '',
+          'maxvalue': '',
+          'incrementby': '',
+        }),
+        WiroModelParameter.fromJson(const {
+          'id': 'prompt',
+          'type': 'textarea',
+          'defaultvalue': 'A lake at sunrise',
+        }),
+        WiroModelParameter.fromJson(const {
+          'id': 'enhance',
+          'type': 'checkbox',
+          'defaultvalue': 'true',
+        }),
+      ];
+
+      final select = parameters[0] as WiroSelectParameter;
+      final number = parameters[1] as WiroNumberParameter;
+      final empty = parameters[2] as WiroNumberParameter;
+      final text = parameters[3] as WiroTextParameter;
+      final unknown = parameters[4] as WiroUnknownParameter;
+
+      expect(select.defaultValue, '480P');
+      expect(select.options.single.label, '480P (SD)');
+      expect(select.options.single.value, '480P');
+      expect(number.defaultValue, 1);
+      expect(number.minimum, 0);
+      expect(number.maximum, 5);
+      expect(number.step, 0.1);
+      expect(empty.defaultValue, isNull);
+      expect(empty.minimum, isNull);
+      expect(empty.maximum, isNull);
+      expect(empty.step, isNull);
+      expect(text.defaultValue, 'A lake at sunrise');
+      expect(unknown.defaultValue, 'true');
+    });
+
+    test('validates numbers against the limits the API sends', () {
+      final schema = WiroModelSchema.fromJson(const {
+        'parameters': [
+          {
+            'items': [
+              {
+                'id': 'steps',
+                'type': 'number',
+                'minvalue': '1',
+                'maxvalue': '10',
+              },
+            ],
+          },
+        ],
+      });
+
+      // The accepted value is checked next to the rejected ones.
+      // ignore: cascade_invocations
+      schema.validate(const {'steps': 10});
+      for (final steps in [0, 11]) {
+        expect(
+          () => schema.validate({'steps': steps}),
+          throwsA(isA<WiroSchemaValidationException>()),
+        );
+      }
     });
 
     test('validates required, select, and numeric parameters', () {
@@ -321,6 +417,21 @@ void main() {
       expect(task.outputs.single.size, 1024);
       expect(task.outputs.single.isVideo, isTrue);
       expect(task.outputs.single.url?.host, 'cdn.wiro.ai');
+    });
+
+    test('reads what the wallet paid next to the list price', () {
+      WiroTask task(Map<String, Object?> cost) => WiroTask.fromJson({
+        'status': 'task_postprocess_end',
+        'pexit': '0',
+        'totalcost': '0.4',
+        ...cost,
+      });
+
+      expect(task(const {'chargedcost': '0.16'}).chargedCost, 0.16);
+      expect(task(const {'chargedcost': '0.16'}).totalCost, 0.4);
+      expect(task(const {'chargedcost': '0'}).chargedCost, 0);
+      expect(task(const {'chargedcost': null}).chargedCost, isNull);
+      expect(task(const {}).chargedCost, isNull);
     });
 
     test('returns null for malformed timestamps and integer fields', () {

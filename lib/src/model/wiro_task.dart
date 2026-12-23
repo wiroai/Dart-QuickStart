@@ -90,6 +90,7 @@ final class WiroTask {
     this.endTime,
     this.elapsed,
     this.totalCost,
+    this.chargedCost,
     this.modelDescription,
     this.modelOwner,
     this.modelSlug,
@@ -121,6 +122,7 @@ final class WiroTask {
       endTime: JsonReader.dateTime(json['endtime']),
       elapsed: _durationFromSeconds(json['elapsedseconds']),
       totalCost: JsonReader.decimal(json['totalcost']),
+      chargedCost: JsonReader.decimal(json['chargedcost']),
       outputs: List.unmodifiable(outputs),
       modelDescription: JsonReader.string(json['modeldescription']),
       modelOwner: JsonReader.string(json['modelslugowner']),
@@ -159,8 +161,19 @@ final class WiroTask {
   /// Total task duration.
   final Duration? elapsed;
 
-  /// Final billed cost.
+  /// List price of the run in US dollars, before any discount.
+  ///
+  /// A failed or cancelled run can carry it too, although such a run is free.
+  /// Read [chargedCost] for the amount that was paid.
   final double? totalCost;
+
+  /// Amount the wallet paid for the run, in US dollars.
+  ///
+  /// `null` while the charge is not booked yet. That takes a second or two
+  /// after the run ends, so the task returned by `subscribe`,
+  /// `subscribeRequest` or `waitForTask` often has no amount: read the task
+  /// again with `getTask`. `0` means the run was free, failed or was cancelled.
+  final double? chargedCost;
 
   /// Files or structured values produced by the task.
   final List<WiroTaskOutput> outputs;
